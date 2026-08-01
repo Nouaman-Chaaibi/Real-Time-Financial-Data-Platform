@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: financial-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  kafka:
+    image: apache/kafka:4.0.2
+    container_name: financial-kafka
+    hostname: financial-kafka
+
+    restart: unless-stopped
+
+    ports:
+      - "9092:9092"
+
+    environment:
+      # Identité
+      KAFKA_NODE_ID: ${KAFKA_NODE_ID}
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+
+      # Mode KRaft
+      KAFKA_PROCESS_ROLES: broker,controller
+
+      # Réseau
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: ${KAFKA_ADVERTISED_LISTENER}
+
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+
+      KAFKA_CONTROLLER_QUORUM_VOTERS: ${KAFKA_CONTROLLER_QUORUM_VOTERS}
+
+      # Single node
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+
+volumes:
+  postgres_data:
+  kafka_data:
