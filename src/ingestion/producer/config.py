@@ -1,0 +1,13 @@
+import os
+from dotenv import load_dotenv
+
+# Charge les variables du fichier .env
+load_dotenv()
+
+# API Finnhub
+FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY")
+FINNHUB_BASE_URL = "https://finnhub.io/api/v1"
+
+# Kafka
+KAFKA_BOOTSTRAP_SERVER = os.getenv("KAFKA_BOOTSTRAP_SERVER", "localhost:9092")
+KAFKA_TOPIC = "stock_prices"

@@ -1,0 +1,32 @@
+import json
+from kafka import KafkaProducer
+from kafka.errors import KafkaError, KafkaTimeoutError
+
+from .api_client import get_stock_price
+from .config import KAFKA_BOOTSTRAP_SERVER, KAFKA_TOPIC
+
+
+producer = KafkaProducer(
+    bootstrap_servers=KAFKA_BOOTSTRAP_SERVER,
+    value_serializer=lambda value: json.dumps(value).encode("utf-8"),)
+
+
+def publish_stock_price(symbol: str):
+    """
+    Récupère le prix d'une action puis l'envoie dans Kafka.
+    """
+
+    data = get_stock_price(symbol)
+
+    try:
+        producer.send(KAFKA_TOPIC, data)
+        producer.flush(timeout=5)
+    except (KafkaTimeoutError, KafkaError) as exc:
+        print(f"Impossible d'envoyer le message vers Kafka : {exc}")
+        return
+
+    print(f"Message envoyé dans Kafka : {data}")
+
+
+if __name__ == "__main__":
+    publish_stock_price("AAPL")
