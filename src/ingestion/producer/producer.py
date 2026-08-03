@@ -3,7 +3,7 @@ from kafka import KafkaProducer
 from kafka.errors import KafkaError, KafkaTimeoutError
 
 from .api_client import get_stock_price
-from .config import KAFKA_BOOTSTRAP_SERVER, KAFKA_TOPIC
+from ...config import KAFKA_BOOTSTRAP_SERVER, KAFKA_TOPIC
 
 
 producer = KafkaProducer(

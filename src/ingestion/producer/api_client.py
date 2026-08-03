@@ -1,6 +1,6 @@
 import requests
 
-from .config import FINNHUB_API_KEY, FINNHUB_BASE_URL
+from ...config import FINNHUB_API_KEY, FINNHUB_BASE_URL
 
 
 def get_stock_price(symbol: str) -> dict:
