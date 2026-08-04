@@ -1,9 +1,11 @@
 import json
+import time
 from kafka import KafkaProducer
 from kafka.errors import KafkaError, KafkaTimeoutError
 
 from .api_client import get_stock_price
 from ...config import KAFKA_BOOTSTRAP_SERVER, KAFKA_TOPIC
+from ...config import STOCK_SYMBOLS
 
 
 producer = KafkaProducer(
@@ -41,4 +43,11 @@ def publish_stock_price(symbol: str):
 
 
 if __name__ == "__main__":
-    publish_stock_price("AAPL")
+    while True:
+        try:
+            for symbol in STOCK_SYMBOLS:
+                publish_stock_price(symbol)
+        except Exception as e:
+            print(f"Erreur : {e}")
+
+        time.sleep(5)
