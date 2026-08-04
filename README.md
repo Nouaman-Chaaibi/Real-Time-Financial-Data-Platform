@@ -2,58 +2,106 @@
 
 ## 📌 Project Overview
 
-Financial Data Platform is an end-to-end Data Engineering and AI project designed to build a modern data platform for real-time financial market analysis.
+**Financial Data Platform** is an end-to-end Data Engineering and AI portfolio project designed to build a modern platform for collecting, processing, storing, and analyzing real-time financial market data.
 
-The platform ingests market data, processes and stores it efficiently, applies machine learning models for forecasting and anomaly detection, and exposes insights through APIs and interactive dashboards.
+The project follows an incremental development approach inspired by real-world data engineering practices. Each sprint delivers a functional milestone, starting from a simple Proof of Concept (POC) and progressively evolving into a complete production-ready data platform.
 
-This project is developed progressively following professional Data Engineering and MLOps practices.
+Current milestone (**Sprint 1**) implements a complete real-time ingestion pipeline:
 
----
-
-## 🎯 Objectives
-
-The main objectives of this project are:
-
-- Build a real-time data ingestion pipeline.
-- Store and manage financial data efficiently.
-- Process large-scale datasets using modern data engineering tools.
-- Develop machine learning models for forecasting and anomaly detection.
-- Expose predictions through a REST API.
-- Visualize business insights using interactive dashboards.
-- Follow software engineering, Docker, CI/CD and MLOps best practices.
+**Finnhub API → Kafka → PostgreSQL**
 
 ---
 
-## 🛠️ Tech Stack
+# 🎯 Objectives
 
-| Category | Technologies |
-|----------|--------------|
-| Programming | Python |
-| Data Ingestion | Kafka |
-| Database | PostgreSQL |
-| Orchestration | Apache Airflow |
-| Data Transformation | dbt |
-| Big Data | Apache Spark |
-| Machine Learning | Prophet, Isolation Forest, FinBERT |
-| API | FastAPI |
-| Dashboard | Power BI |
-| Containerization | Docker & Docker Compose |
-| CI/CD | GitHub Actions |
+* Build a real-time financial data ingestion pipeline.
+* Store streaming market data in PostgreSQL.
+* Process data using modern Data Engineering tools.
+* Develop forecasting and anomaly detection models.
+* Expose predictions through REST APIs.
+* Build interactive dashboards.
+* Follow Docker, Git, CI/CD and MLOps best practices.
 
 ---
 
-## 📂 Project Structure
+# 🛠️ Tech Stack
 
+| Category            | Technologies                                   |
+| ------------------- | ---------------------------------------------- |
+| Programming         | Python                                         |
+| Streaming           | Apache Kafka                                   |
+| Database            | PostgreSQL                                     |
+| Orchestration       | Apache Airflow *(planned)*                     |
+| Data Transformation | dbt *(planned)*                                |
+| Big Data            | Apache Spark *(planned)*                       |
+| Machine Learning    | Prophet, Isolation Forest, FinBERT *(planned)* |
+| API                 | FastAPI *(planned)*                            |
+| Dashboard           | Power BI *(planned)*                           |
+| Containerization    | Docker & Docker Compose                        |
+| Version Control     | Git & GitHub                                   |
+
+---
+
+# ✅ Sprint 1 — Proof of Concept
+
+The first sprint focuses on building a minimal but fully functional streaming pipeline.
+
+### Implemented features
+
+* Docker environment
+* PostgreSQL container
+* Apache Kafka (KRaft mode)
+* Python Producer
+* Finnhub API integration
+* Real-time Kafka Producer
+* Python Consumer
+* PostgreSQL persistence
+* SQL schema initialization
+* Continuous streaming every 5 seconds
+* GitHub repository initialization
+
+Current architecture:
+
+```text
+Finnhub API
+      │
+      ▼
+Python Producer
+      │
+      ▼
+Apache Kafka
+      │
+      ▼
+Python Consumer
+      │
+      ▼
+PostgreSQL
 ```
 
+---
+
+# 📂 Project Structure
+
+```text
 financial-data-platform/
 │
 ├── src/
+│   ├── config.py
+│   │
 │   └── ingestion/
 │       ├── producer/
+│       │   ├── api_client.py
+│       │   ├── producer.py
+│       │   └── __init__.py
+│       │
 │       └── consumer/
+│           ├── consumer.py
+│           ├── database.py
+│           ├── models.py
+│           └── __init__.py
 │
 ├── database/
+│   └── init.sql
 │
 ├── docker/
 │
@@ -65,9 +113,38 @@ financial-data-platform/
 │
 ├── tests/
 │
-├── README.md
 ├── requirements.txt
 ├── docker-compose.yml
-└── .env
+├── .env
+├── .gitignore
+└── README.md
+```
 
+---
+
+# 🚀 Current Status
+
+✅ Sprint 1 completed
+
+The platform is able to:
+
+* Retrieve real-time stock prices from the Finnhub API.
+* Publish market data to Apache Kafka.
+* Consume Kafka messages continuously.
+* Store normalized financial data into PostgreSQL.
+* Run continuously as a streaming pipeline.
+
+---
+
+# 📅 Roadmap
+
+* ✅ Sprint 1 — Real-time ingestion (Kafka + PostgreSQL)
+* 🔜 Sprint 2 — Data lake & Spark processing
+* 🔜 Sprint 3 — Data Warehouse with dbt
+* 🔜 Sprint 4 — Machine Learning pipeline
+* 🔜 Sprint 5 — FastAPI
+* 🔜 Sprint 6 — Dashboard & Monitoring
+* 🔜 Sprint 7 — CI/CD & Deployment
+
+```
 ```
