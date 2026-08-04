@@ -22,6 +22,48 @@ def get_connection():
         password=POSTGRES_PASSWORD,
     )
 
+def insert_stock_price(data: dict):
+    """
+    Insère un prix d'action dans la table stock_prices.
+    """
+
+    query = """
+        INSERT INTO stock_prices (
+            symbol,
+            current_price,
+            open_price,
+            high_price,
+            low_price,
+            previous_close,
+            change_value,
+            change_percent,
+            market_timestamp
+        )
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
+    """
+
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+
+            cursor.execute(
+                query,
+                (
+                    data["symbol"],
+                    data["current_price"],
+                    data["open_price"],
+                    data["high_price"],
+                    data["low_price"],
+                    data["previous_close"],
+                    data["change_value"],
+                    data["change_percent"],
+                    data["market_timestamp"],
+                ),
+            )
+
+        conn.commit()
+
+    print("Données enregistrées dans PostgreSQL.")
+
 if __name__ == "__main__":
     try:
         conn = get_connection()
