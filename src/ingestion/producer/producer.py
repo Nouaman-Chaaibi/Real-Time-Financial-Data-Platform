@@ -39,7 +39,7 @@ def publish_stock_price(symbol: str):
         print(f"Impossible d'envoyer le message vers Kafka : {exc}")
         return
 
-    print(f"Message envoyé dans Kafka : {data}")
+    print(f"Message envoyé dans Kafka : {formatted_data}")
 
 
 if __name__ == "__main__":
