@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_stock_prices
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: current_price
+        tests:
+          - not_null

@@ -9,6 +9,7 @@ consumer = KafkaConsumer(
     bootstrap_servers=KAFKA_BOOTSTRAP_SERVER,
     value_deserializer=lambda message: json.loads(message.decode("utf-8")),
     auto_offset_reset="earliest",
+    group_id="postgres_writer"
 )
 
 print("En attente de messages...")

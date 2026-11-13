@@ -39,7 +39,8 @@ def insert_stock_price(data: dict):
             change_percent,
             market_timestamp
         )
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT (symbol, market_timestamp) DO NOTHING;
     """
 
     with get_connection() as conn:
