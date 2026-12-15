@@ -40,3 +40,25 @@ CREATE TABLE IF NOT EXISTS crypto_history (
     volume_usd DOUBLE PRECISION,
     PRIMARY KEY (coin_id, price_timestamp)
 );
+
+-- Actualités crypto : données brutes (RSS)
+CREATE TABLE IF NOT EXISTS crypto_news (
+    link TEXT PRIMARY KEY,                    -- l'URL identifie l'article : clé naturelle d'idempotence
+    source TEXT NOT NULL,
+    title TEXT NOT NULL,
+    summary TEXT,
+    published_timestamp BIGINT,               -- secondes Unix (NULL si la date est illisible)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Sentiment calculé par FinBERT (donnée enrichie, séparée du brut)
+CREATE TABLE IF NOT EXISTS news_sentiment (
+    link TEXT PRIMARY KEY REFERENCES crypto_news(link),
+    label TEXT NOT NULL,                      -- positive / negative / neutral
+    p_positive DOUBLE PRECISION NOT NULL,
+    p_negative DOUBLE PRECISION NOT NULL,
+    p_neutral DOUBLE PRECISION NOT NULL,
+    sentiment_score DOUBLE PRECISION NOT NULL,   -- p_positive - p_negative, entre -1 et +1
+    model_name TEXT NOT NULL,
+    scored_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

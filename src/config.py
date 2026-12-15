@@ -50,3 +50,13 @@ STOCK_SYMBOLS = [
     "TSLA",
     "MSFT",
 ]
+
+# Actualités crypto (flux RSS, sans clé)
+NEWS_FEEDS = {
+    "cointelegraph": "https://cointelegraph.com/rss",
+    "coindesk": "https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml",
+    "decrypt": "https://decrypt.co/feed",
+}
+
+# Modèle de sentiment (Hugging Face)
+FINBERT_MODEL = "ProsusAI/finbert"
