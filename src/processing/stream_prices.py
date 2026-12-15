@@ -34,7 +34,7 @@ schema = StructType([
 
 parsed = (
     raw.select(F.from_json(F.col("value").cast("string"), schema).alias("data"))
-       .select("data.*")
+    .select("data.*")
 )
 
 agg = parsed.groupBy("symbol").agg(

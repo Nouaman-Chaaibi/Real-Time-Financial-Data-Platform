@@ -1,9 +1,11 @@
 import numpy as np
 import pandas as pd
 
+
 def log_volume_change(volume_change):
     """Transformation du volume, utilisée à l'entraînement ET dans l'API."""
     return np.log1p(np.clip(volume_change, -0.999, None))
+
 
 FEATURES = ["return_1d", "log_volume_change", "volatility_7d"]
 

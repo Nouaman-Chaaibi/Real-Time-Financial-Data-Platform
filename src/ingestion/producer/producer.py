@@ -21,16 +21,16 @@ def publish_stock_price(symbol: str):
     data = get_stock_price(symbol)
 
     formatted_data = {
-    "symbol": symbol,
-    "current_price": data["c"],
-    "open_price": data["o"],
-    "high_price": data["h"],
-    "low_price": data["l"],
-    "previous_close": data["pc"],
-    "change_value": data["d"],
-    "change_percent": data["dp"],
-    "market_timestamp": data["t"],
-}
+        "symbol": symbol,
+        "current_price": data["c"],
+        "open_price": data["o"],
+        "high_price": data["h"],
+        "low_price": data["l"],
+        "previous_close": data["pc"],
+        "change_value": data["d"],
+        "change_percent": data["dp"],
+        "market_timestamp": data["t"],
+    }
 
     try:
         producer.send(KAFKA_TOPIC, formatted_data)

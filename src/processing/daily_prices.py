@@ -17,8 +17,8 @@ result = (
           F.max("current_price").alias("max_price"),
           F.min("current_price").alias("min_price"),
           F.count("*").alias("reading_count"),
-      )
-      .orderBy("symbol", "date")
+    )
+    .orderBy("symbol", "date")
 )
 
 result.show()

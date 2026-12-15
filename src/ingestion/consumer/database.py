@@ -9,7 +9,6 @@ from ...config import (
 )
 
 
-
 def get_connection():
     """
     Crée une connexion à PostgreSQL.
@@ -21,6 +20,7 @@ def get_connection():
         user=POSTGRES_USER,
         password=POSTGRES_PASSWORD,
     )
+
 
 def insert_stock_price(data: dict):
     """
@@ -65,6 +65,7 @@ def insert_stock_price(data: dict):
 
     print("Données enregistrées dans PostgreSQL.")
 
+
 def insert_crypto_price(data: dict):
     """
     Insère un relevé en direct dans crypto_prices (idempotent).
@@ -106,6 +107,7 @@ def insert_crypto_history(rows: list[tuple]):
         with conn.cursor() as cursor:
             cursor.executemany(query, rows)
         conn.commit()
+
 
 if __name__ == "__main__":
     try:

@@ -72,7 +72,11 @@ print(f"Gain du modèle sur la référence naïve (MAE) : {gain:+.1%}")
 majority_up = (y_train > 0).mean() >= 0.5
 dir_model = (np.sign(model_pred) == np.sign(y_test)).mean()
 dir_majority = ((y_test > 0) == majority_up).mean()
-print(f"\nSens correct : modèle = {dir_model:.1%}   contre toujours « {'hausse' if majority_up else 'baisse'} » = {dir_majority:.1%}")
+direction = "hausse" if majority_up else "baisse"
+print(
+    f"\nSens correct : modèle = {dir_model:.1%} "
+    f"contre toujours « {direction} » = {dir_majority:.1%}"
+)
 
 # 7. Importance des variables
 imp = sorted(zip(FEATURES, model.feature_importances_), key=lambda x: -x[1])

@@ -17,8 +17,8 @@ result = (
           F.max("price_usd").alias("max_price"),
           F.min("price_usd").alias("min_price"),
           F.count("*").alias("reading_count"),
-      )
-      .orderBy("coin_id", "date")
+    )
+    .orderBy("coin_id", "date")
 )
 
 result.show(50, truncate=False)

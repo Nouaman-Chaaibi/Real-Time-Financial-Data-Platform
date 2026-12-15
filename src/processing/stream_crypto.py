@@ -35,8 +35,8 @@ schema = StructType([
 
 parsed = (
     raw.select(F.from_json(F.col("value").cast("string"), schema).alias("data"))
-       .select("data.*")
-       .dropDuplicates(["coin_id", "price_timestamp"])
+    .select("data.*")
+    .dropDuplicates(["coin_id", "price_timestamp"])
 )
 
 agg = parsed.groupBy("coin_id").agg(

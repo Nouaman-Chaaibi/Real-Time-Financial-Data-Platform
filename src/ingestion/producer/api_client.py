@@ -21,6 +21,7 @@ def get_stock_price(symbol: str) -> dict:
 
     return response.json()
 
+
 if __name__ == "__main__":
     data = get_stock_price("AAPL")
     print(data)

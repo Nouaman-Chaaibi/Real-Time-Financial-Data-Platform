@@ -1,7 +1,7 @@
 import mlflow
 import mlflow.sklearn
 
-from src.ml.experiment import SHOCKS, load_raw, run_experiment
+from src.ml.experiment import load_raw, run_experiment
 from src.ml.features import FEATURES
 
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
