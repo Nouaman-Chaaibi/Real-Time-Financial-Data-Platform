@@ -148,3 +148,4 @@ The platform is able to:
 
 ```
 ```
+Data provided by CoinGecko

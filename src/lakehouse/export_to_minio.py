@@ -1,30 +1,49 @@
+import shutil  # noqa: F401  (non utilisé ici, la suppression se fait via s3fs)
+
 import pandas as pd
+import s3fs
 
 from src.config import MINIO_ROOT_PASSWORD, MINIO_ROOT_USER
 from src.ingestion.consumer.database import get_connection
 
+ENDPOINT = "http://localhost:9000"
 
 storage_options = {
     "key": MINIO_ROOT_USER,
     "secret": MINIO_ROOT_PASSWORD,
-    "client_kwargs": {"endpoint_url": "http://localhost:9000"},
+    "client_kwargs": {"endpoint_url": ENDPOINT},
 }
 
-with get_connection() as conn:
-    df = pd.read_sql("SELECT * FROM stock_prices", conn)
+fs = s3fs.S3FileSystem(**storage_options)
 
-if df.empty:
-    raise RuntimeError("La table stock_prices ne contient aucune donnée à exporter.")
 
-df["date"] = (
-    pd.to_datetime(df["market_timestamp"], unit="s")
-    .dt.strftime("%Y-%m-%d")
-)
+def export_table(table: str, bucket_path: str, partition_name: str, date_format: str):
+    """
+    Copie une table PostgreSQL en Parquet partitionné dans MinIO.
+    On supprime l'ancien contenu avant d'écrire : pas de doublons dans le lac.
+    """
+    with get_connection() as conn:
+        df = pd.read_sql(f"SELECT * FROM {table}", conn)
 
-df.to_parquet(
-    "s3://bronze/stock_prices",
-    partition_cols=["date"],
-    storage_options=storage_options,
-)
+    if df.empty:
+        print(f"{table} est vide : export ignoré.")
+        return
 
-print(f"{len(df)} lignes exportées vers MinIO.")
+    df[partition_name] = pd.to_datetime(df["price_timestamp"], unit="s").dt.strftime(date_format)
+
+    if fs.exists(bucket_path):
+        fs.rm(bucket_path, recursive=True)
+
+    df.to_parquet(
+        f"s3://{bucket_path}",
+        partition_cols=[partition_name],
+        storage_options=storage_options,
+        coerce_timestamps="us",
+        allow_truncated_timestamps=True,
+    )
+    print(f"{table} : {len(df)} lignes exportées vers s3://{bucket_path}")
+
+
+if __name__ == "__main__":
+    export_table("crypto_history", "bronze/crypto_history", "month", "%Y-%m")
+    export_table("crypto_prices", "bronze/crypto_prices", "date", "%Y-%m-%d")

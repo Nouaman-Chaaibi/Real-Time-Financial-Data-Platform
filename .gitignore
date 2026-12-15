@@ -1,13 +1,64 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
 # Python
-.venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Build artifacts
+build/
+dist/
+
+# Data and generated files
+data/
+checkpoints/
+*.db
+*.sqlite
+*.sqlite3
+*.log
 
 # Logs
 logs/
 airflow/logs/
-financial_platform/logs/
 
-# dbt artifacts
+# Airflow runtime
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/*.pid
+
+# dbt
 financial_platform/target/
 financial_platform/dbt_packages/
+
+# MLflow and models
+mlruns/
+model_export/
+mlflow.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

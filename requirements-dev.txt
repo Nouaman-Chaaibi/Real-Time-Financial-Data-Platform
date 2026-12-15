@@ -1,0 +1,8 @@
+-r requirements-api.txt
+pluggy>=1.5,<2
+pytest==8.4.2
+httpx==0.29.0
+requests==2.34.2
+python-dotenv==1.2.2
+psycopg[binary]==3.3.4
+flake8

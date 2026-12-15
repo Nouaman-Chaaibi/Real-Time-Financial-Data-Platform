@@ -9,3 +9,21 @@ models:
       - name: current_price
         tests:
           - not_null
+
+  - name: stg_crypto_prices
+    columns:
+      - name: coin_id
+        tests:
+          - not_null
+      - name: price_usd
+        tests:
+          - not_null
+
+  - name: stg_crypto_history
+    columns:
+      - name: coin_id
+        tests:
+          - not_null
+      - name: price_usd
+        tests:
+          - not_null

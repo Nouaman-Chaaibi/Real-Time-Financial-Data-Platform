@@ -8,6 +8,27 @@ load_dotenv()
 FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY")
 FINNHUB_BASE_URL = "https://finnhub.io/api/v1"
 
+# API CoinGecko
+COINGECKO_API_KEY = os.getenv("COINGECKO_API_KEY")
+COINGECKO_BASE_URL = "https://api.coingecko.com/api/v3"
+
+# Kafka : topic des cryptomonnaies
+KAFKA_TOPIC_CRYPTO = "crypto_prices"
+
+# Kafka : topic de test pour rejouer l'historique (ne pas mélanger avec les données en direct)
+KAFKA_TOPIC_REPLAY = "crypto_replay"
+
+# Interrogation de CoinGecko : toutes les 5 minutes (limite : 10 000 appels/mois)
+POLL_INTERVAL_SECONDS = 300
+
+# 20 monnaies suivies (identifiants CoinGecko)
+COIN_IDS = [
+    "bitcoin", "ethereum", "solana", "ripple", "cardano",
+    "dogecoin", "polkadot", "avalanche-2", "chainlink", "litecoin",
+    "binancecoin", "tron", "stellar", "monero", "cosmos",
+    "uniswap", "near", "algorand", "bitcoin-cash", "ethereum-classic",
+]
+
 # Kafka
 KAFKA_BOOTSTRAP_SERVER = os.getenv("KAFKA_BOOTSTRAP_SERVER", "localhost:9092")
 KAFKA_TOPIC = "stock_prices"

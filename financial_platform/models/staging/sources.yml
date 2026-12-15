@@ -5,3 +5,5 @@ sources:
     schema: public
     tables:
       - name: stock_prices
+      - name: crypto_prices
+      - name: crypto_history

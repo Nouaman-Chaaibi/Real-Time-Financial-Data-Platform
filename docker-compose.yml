@@ -77,7 +77,6 @@ services:
 
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-postgres:5432/airflow
-      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
       AIRFLOW__CORE__FERNET_KEY: ""
       PYTHONPATH: /opt/airflow
@@ -114,12 +113,19 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
       AIRFLOW__CORE__FERNET_KEY: ""
       PYTHONPATH: /opt/airflow
+      _PIP_ADDITIONAL_REQUIREMENTS: "dbt-core==1.7.18 dbt-postgres==1.7.18"      
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DBT_PROFILES_DIR: /opt/airflow/dbt-profiles
 
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/logs:/opt/airflow/logs
       - ./airflow/plugins:/opt/airflow/plugins
       - ./airflow/config:/opt/airflow/config
+      - ./airflow/dbt_profiles:/opt/airflow/dbt-profiles:ro
+      - ./financial_platform:/opt/airflow/dbt/financial_platform
 
     command: airflow scheduler
 
@@ -144,12 +150,18 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
       AIRFLOW__CORE__FERNET_KEY: ""
       PYTHONPATH: /opt/airflow
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DBT_PROFILES_DIR: /opt/airflow/dbt-profiles
 
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/logs:/opt/airflow/logs
       - ./airflow/plugins:/opt/airflow/plugins
       - ./airflow/config:/opt/airflow/config
+      - ./airflow/dbt_profiles:/opt/airflow/dbt-profiles:ro
+      - ./financial_platform:/opt/airflow/dbt/financial_platform
 
     command: airflow webserver
   

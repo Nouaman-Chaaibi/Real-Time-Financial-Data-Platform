@@ -1,0 +1,9 @@
+.env
+.git
+data
+airflow
+mlruns
+mlflow.db
+financial_platform
+__pycache__
+*.pyc

@@ -65,6 +65,48 @@ def insert_stock_price(data: dict):
 
     print("Données enregistrées dans PostgreSQL.")
 
+def insert_crypto_price(data: dict):
+    """
+    Insère un relevé en direct dans crypto_prices (idempotent).
+    """
+    query = """
+        INSERT INTO crypto_prices (
+            coin_id, price_usd, market_cap_usd, volume_24h_usd, price_timestamp
+        )
+        VALUES (%s, %s, %s, %s, %s)
+        ON CONFLICT (coin_id, price_timestamp) DO NOTHING;
+    """
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                query,
+                (
+                    data["coin_id"],
+                    data["price_usd"],
+                    data["market_cap_usd"],
+                    data["volume_24h_usd"],
+                    data["price_timestamp"],
+                ),
+            )
+        conn.commit()
+
+
+def insert_crypto_history(rows: list[tuple]):
+    """
+    Insère plusieurs points d'historique d'un coup (idempotent).
+    """
+    query = """
+        INSERT INTO crypto_history (
+            coin_id, price_timestamp, price_usd, market_cap_usd, volume_usd
+        )
+        VALUES (%s, %s, %s, %s, %s)
+        ON CONFLICT (coin_id, price_timestamp) DO NOTHING;
+    """
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.executemany(query, rows)
+        conn.commit()
+
 if __name__ == "__main__":
     try:
         conn = get_connection()
